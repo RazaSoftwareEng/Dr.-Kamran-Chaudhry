@@ -45,13 +45,11 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title,
     description,
-    images: [{ url: profile.shareImage, width: 640, height: 640, alt: profile.name }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description,
-    images: [profile.shareImage],
   },
   robots: {
     index: true,
@@ -59,6 +57,14 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   category: "health",
+  // Paste the code from Google Search Console / Bing Webmaster Tools into .env.local.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  formatDetection: { telephone: true },
 };
 
 export const viewport: Viewport = {

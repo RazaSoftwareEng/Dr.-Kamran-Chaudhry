@@ -115,62 +115,7 @@ export const career = [
   },
 ];
 
-export const specialties = [
-  {
-    name: "Laparoscopic Surgery",
-    description:
-      "Minimally invasive keyhole surgery with smaller incisions, less pain and faster recovery.",
-    procedures: [
-      "Laparoscopic cholecystectomy (gallbladder)",
-      "Diagnostic & operative laparoscopy",
-      "Total laparoscopic hysterectomy",
-      "Laparoscopic tubal ligation",
-    ],
-  },
-  {
-    name: "Breast Surgery",
-    description:
-      "Assessment and surgical treatment of breast lumps, breast cancer and gynecomastia.",
-    procedures: [
-      "Breast cancer surgery",
-      "Mastectomy & modified radical mastectomy",
-      "Breast cosmetic surgery",
-      "Gynecomastia surgery",
-    ],
-  },
-  {
-    name: "Thyroid & Neck Surgery",
-    description: "Surgery of the thyroid gland, the parotid gland and other head & neck conditions.",
-    procedures: ["Thyroidectomy", "Parotid gland surgery", "Tonsillectomy"],
-  },
-  {
-    name: "General & Colorectal Surgery",
-    description: "The full range of abdominal, colorectal and soft-tissue surgery.",
-    procedures: [
-      "Hernia repair (incl. inguinal hernia)",
-      "Appendectomy",
-      "Haemorrhoidectomy (piles) & fistula repair",
-      "Pilonidal sinus surgery",
-      "Partial colectomy & colorectal surgery",
-      "Ileostomy / colostomy & stoma reversal",
-    ],
-  },
-  {
-    name: "Vascular & Diabetic Foot",
-    description: "Treatment of venous disease and complications of diabetes.",
-    procedures: [
-      "Varicose veins surgery",
-      "Carotid endarterectomy",
-      "Diabetic foot care & surgery",
-      "Varicocele & hydrocele surgery",
-    ],
-  },
-  {
-    name: "Bariatric Surgery",
-    description: "Weight-loss (obesity) surgery for suitable patients, alongside long-term follow-up.",
-    procedures: ["Obesity / bariatric surgery"],
-  },
-];
+export { services as specialties } from "./services";
 
 export const conditions = [
   "Gallstones",

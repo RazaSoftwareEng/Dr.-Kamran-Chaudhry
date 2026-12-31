@@ -1,16 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { contact, profile } from "@/data/profile";
 import { PhoneIcon } from "@/components/Contact";
 
 const nav = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#expertise", label: "Expertise" },
-  { href: "#education", label: "Education" },
-  { href: "#consult", label: "Consult" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#expertise", label: "Expertise" },
+  { href: "/#education", label: "Education" },
+  { href: "/#consult", label: "Consult" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Header() {
@@ -19,7 +20,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#top" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <span
             aria-hidden
             className="grid size-9 place-items-center rounded-full bg-brand font-serif text-sm font-semibold text-white"
@@ -30,17 +31,17 @@ export default function Header() {
             <span className="block font-serif text-[15px] font-semibold">{profile.shortName}</span>
             <span className="block text-xs text-ink-soft">General &amp; Laparoscopic Surgeon</span>
           </span>
-        </a>
+        </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 text-sm text-ink-soft md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-sm text-ink-soft lg:flex">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="transition-colors hover:text-brand">
+            <Link key={n.href} href={n.href} className="transition-colors hover:text-brand">
               {n.label}
-            </a>
+            </Link>
           ))}
           <a
             href={contact.tel}
-            className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 font-medium text-white transition-colors hover:bg-brand-dark"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 py-2 font-medium text-white transition-colors hover:bg-brand-dark"
           >
             <PhoneIcon size={15} />
             {contact.phoneDisplay}
@@ -49,7 +50,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="grid size-10 place-items-center rounded-md text-ink md:hidden"
+          className="grid size-10 place-items-center rounded-md text-ink lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -62,16 +63,16 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-paper px-4 pb-4 md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-paper px-4 pb-4 lg:hidden">
           {nav.map((n) => (
-            <a
+            <Link
               key={n.href}
               href={n.href}
               onClick={() => setOpen(false)}
               className="block border-b border-line/70 py-3 text-ink-soft"
             >
               {n.label}
-            </a>
+            </Link>
           ))}
           <a
             href={contact.tel}

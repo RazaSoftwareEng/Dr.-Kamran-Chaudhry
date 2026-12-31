@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
-import { BookButtons, FloatingContact, PhoneIcon, WhatsAppIcon } from "@/components/Contact";
+import Link from "next/link";
+import Footer from "@/components/Footer";
+import CountUp from "@/components/CountUp";
+import { BookButtons, PhoneIcon, WhatsAppIcon } from "@/components/Contact";
 import { career, contact, conditions, education, faqs, locations, profile, specialties } from "@/data/profile";
 
 function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
@@ -82,7 +85,9 @@ export default function Home() {
               {profile.stats.map((s) => (
                 <div key={s.label} className="flex flex-col px-2 py-6 text-center md:py-8">
                   <dt className="order-2 mt-1 text-xs text-ink-soft sm:text-sm">{s.label}</dt>
-                  <dd className="font-serif text-3xl font-semibold text-brand">{s.value}</dd>
+                  <dd className="font-serif text-3xl font-semibold text-brand">
+                    <CountUp value={s.value} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -136,8 +141,12 @@ export default function Home() {
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {specialties.map((s) => (
-              <article key={s.name} className="flex flex-col rounded-2xl border border-line bg-card p-6 transition-shadow hover:shadow-md">
-                <h3 className="font-serif text-xl font-semibold text-ink">{s.name}</h3>
+              <article key={s.slug} className="group relative flex flex-col rounded-2xl border border-line bg-card p-6 transition-shadow hover:shadow-md">
+                <h3 className="font-serif text-xl font-semibold text-ink">
+                  <Link href={`/services/${s.slug}`} className="after:absolute after:inset-0 group-hover:text-brand">
+                    {s.name}
+                  </Link>
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
                 <ul className="mt-5 space-y-2 border-t border-line pt-5 text-sm text-ink">
                   {s.procedures.map((p) => (
@@ -147,6 +156,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
+                <span className="mt-auto pt-5 text-sm font-semibold text-brand">Learn more →</span>
               </article>
             ))}
           </div>
@@ -271,32 +281,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* ---------- Footer ---------- */}
-      <footer className="bg-ink text-white/70">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-serif text-xl font-semibold text-white">{profile.name}</p>
-            <p className="mt-1 text-sm">{profile.qualifications.join(" · ")}</p>
-            <p className="mt-1 text-sm">Professor of Surgery · Allama Iqbal Medical College / Jinnah Hospital, Lahore</p>
-            <p className="mt-1 text-sm">Former Principal · Narowal Medical College</p>
-            <p className="mt-3 text-sm">
-              Appointments (call / WhatsApp):{" "}
-              <a href={contact.tel} className="whitespace-nowrap font-semibold text-white hover:underline">{contact.phoneDisplay}</a>
-            </p>
-          </div>
-          <nav aria-label="Profiles" className="flex flex-wrap gap-5 text-sm">
-            <a href={profile.links.linkedin} target="_blank" rel="noopener me" className="hover:text-white">LinkedIn</a>
-            <a href={profile.links.marham} target="_blank" rel="noopener" className="hover:text-white">Marham</a>
-          </nav>
-        </div>
-        <div className="border-t border-white/10">
-          <p className="mx-auto max-w-6xl px-4 pb-24 pt-5 text-xs sm:px-6 sm:pb-28">
-            © {new Date().getFullYear()} {profile.name}. Information on this site is for general guidance and does not replace a medical consultation.
-          </p>
-        </div>
-      </footer>
-
-      <FloatingContact />
+      <Footer />
     </>
   );
 }
